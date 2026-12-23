@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StayMate | PG Accommodation Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="pg.css" />
+</head>
+<body>
+
+  <!-- Login and Registration -->
+  <section id="loginScreen" class="auth-wrapper">
+    <div class="auth-side-panel">
+      <div class="auth-brand">
+        <div class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h1>StayMate<span>.</span></h1>
+      </div>
+
+      <div class="auth-welcome">
+        <span class="auth-tagline">YOUR SPACE · YOUR COMFORT</span>
+        <h2>Find a place<br />you can call home.</h2>
+        <p>
+          Looking for a verified PG near your campus or workplace?
+          StayMate connects students directly with trusted PG owners—no middlemen, no guesswork.
+        </p>
+
+        <div class="auth-features-list">
+          <div class="auth-feature">
+            <span class="feature-check">✓</span>
+            <div>
+              <strong>Curated Student Spaces</strong>
+              <small>Filter by sharing type, meals, and budget in seconds</small>
+            </div>
+          </div>
+          <div class="auth-feature">
+            <span class="feature-check">✓</span>
+            <div>
+              <strong>Direct Owner Messaging</strong>
+              <small>Send enquiries and receive replies right inside your dashboard</small>
+            </div>
+          </div>
+          <div class="auth-feature">
+            <span class="feature-check">✓</span>
+            <div>
+              <strong>Transparent Pricing</strong>
+              <small>Clear rent, security deposit, and amenity breakdowns upfront</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-footer">
+        <span>StayMate PG Network</span>
+        <span>Built for Students & PG Owners</span>
+      </div>
+      <div class="auth-decoration"></div>
+    </div>
+
+    <div class="auth-form-panel">
+      <div class="auth-form-content">
+        <div class="mobile-brand">
+          <div class="brand-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h1>StayMate<span>.</span></h1>
+        </div>
+
+        <div class="auth-heading">
+          <span class="form-eyebrow">WELCOME TO STAYMATE</span>
+          <h2 id="authHeadingTitle">Welcome back</h2>
+          <p id="authHeadingSub">Sign in to access your accommodation dashboard.</p>
+        </div>
+
+        <div class="tab-row">
+          <button type="button" class="tab-btn active" id="loginTab">Login</button>
+          <button type="button" class="tab-btn" id="registerTab">Register</button>
+        </div>
+
+        <form id="authForm" novalidate autocomplete="on">
+          <div class="form-group hidden" id="nameGroup">
+            <label for="userName">Full Name *</label>
+            <input
+              type="text"
+              id="userName"
+              name="name"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              readonly
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="userEmail">Email Address *</label>
+            <input
+              type="email"
+              id="userEmail"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="username"
+              required
+              readonly
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="userPassword">Password *</label>
+            <input
+              type="password"
+              id="userPassword"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+              readonly
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Continue As *</label>
+            <div class="role-grid">
+              <label class="role-option">
+                <input type="radio" name="role" value="student" checked />
+                <div class="role-card-inner">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                  <div>
+                    <strong>Student</strong>
+                    <small>Find & book PGs</small>
+                  </div>
+                </div>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="role" value="owner" />
+                <div class="role-card-inner">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                  <div>
+                    <strong>PG Owner</strong>
+                    <small>List & manage PGs</small>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <p class="error-msg" id="authError"></p>
+          <button type="submit" class="btn btn-primary btn-full" id="authSubmitBtn">
+            Login to StayMate
+          </button>
+        </form>
+
+        <p class="auth-bottom-text">Find your space. Feel at home.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="mainApp" class="hidden">
+
+    <!-- Navigation -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand-inline">
+          <div class="brand-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <strong>StayMate<span>.</span></strong>
+        </div>
+
+        <div class="user-controls">
+          <span class="user-badge" id="loggedUserLabel">Student</span>
+          <button type="button" class="btn btn-outline btn-sm" id="themeToggleBtn">
+            🌙 Dark Mode
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Student Dashboard -->
+    <main id="studentSection" class="container page-content hidden">
+      <div class="page-header student-hero-header">
+        <div>
+          <span class="section-eyebrow">EXPLORE ACCOMMODATION</span>
+          <h2>Find Your Ideal PG Accommodation</h2>
+          <p>Compare verified rooms, meal plans, and amenities tailored to your budget.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchLocation" placeholder="Search city, locality, or PG name..." />
+        </div>
+
+        <select id="filterType" aria-label="Filter by PG Type">
+          <option value="">All PG Types</option>
+          <option value="Boys">Boys</option>
+          <option value="Girls">Girls</option>
+        </select>
+
+        <select id="filterSharing" aria-label="Filter by Sharing Type">
+          <option value="">All Sharing</option>
+          <option value="Single">Single</option>
+          <option value="Double">Double</option>
+          <option value="Triple">Triple</option>
+          <option value="Four or more">Four or more</option>
+        </select>
+
+        <input type="number" id="filterRent" placeholder="Max Rent (₹)" min="500" aria-label="Maximum Monthly Rent" />
+        <input type="number" id="filterMinRent" placeholder="Min Rent (₹)" min="0" aria-label="Minimum Monthly Rent" />
+        <button type="button" class="btn btn-outline" id="clearFiltersBtn">Reset</button>
+      </div>
+
+      <div id="studentEmptyState" class="empty-box">
+        <div class="empty-icon">⌂</div>
+        <h3>No PG accommodations available yet</h3>
+        <p>New PG listings will appear here when owners add them.</p>
+      </div>
+
+      <div id="studentGrid" class="cards-grid hidden"></div>
+    </main>
+
+    <!-- Owner Dashboard -->
+    <section id="ownerSection" class="container page-content hidden">
+      <div class="page-header">
+        <div>
+          <span class="section-eyebrow">OWNER WORKSPACE</span>
+          <h2>Owner Dashboard</h2>
+          <p>Publish new accommodations, monitor availability, and respond to student enquiries.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="toggleFormBtn">
+          + Add Your PG
+        </button>
+      </div>
+
+      <!-- Owner Quick Stats -->
+      <div class="owner-stats-strip" id="ownerStatsStrip">
+        <div class="stat-pill-card">
+          <span class="stat-label">Active Properties</span>
+          <strong id="statTotalPgs">0</strong>
+        </div>
+        <div class="stat-pill-card">
+          <span class="stat-label">Available Rooms</span>
+          <strong id="statTotalRooms">0</strong>
+        </div>
+        <div class="stat-pill-card">
+          <span class="stat-label">Student Enquiries</span>
+          <strong id="statTotalEnquiries">0</strong>
+        </div>
+      </div>
+
+      <!-- Add PG Form -->
+      <div id="pgFormCard" class="form-card hidden">
+        <div class="form-card-header">
+          <div>
+            <span class="section-eyebrow" id="pgFormEyebrow">NEW PROPERTY LISTING</span>
+            <h3 id="pgFormTitle">Add New PG Listing</h3>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="cancelFormBtn">Cancel</button>
+        </div>
+
+        <form id="pgForm" novalidate>
+          <h4>1. Basic Information</h4>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="pgName">PG Name *</label>
+              <input type="text" id="pgName" placeholder="e.g., Green View Residency" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pgType">PG Type *</label>
+              <select id="pgType" required>
+                <option value="">Select Type</option>
+                <option value="Boys">Boys</option>
+                <option value="Girls">Girls</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="contactNumber">Contact Number *</label>
+              <input type="tel" id="contactNumber" placeholder="10-digit mobile number" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pgDescription">Description *</label>
+              <input type="text" id="pgDescription" placeholder="Highlight vibe, rules, and nearby landmarks" required />
+            </div>
+          </div>
+
+          <h4>2. Location Information</h4>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="pgState">State *</label>
+              <input type="text" id="pgState" placeholder="e.g., Karnataka" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pgCity">City *</label>
+              <input type="text" id="pgCity" placeholder="e.g., Hubballi / Bengaluru" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pgArea">Area / Locality *</label>
+              <input type="text" id="pgArea" placeholder="e.g., Vidyanagar / BTM Layout" required />
+            </div>
+
+            <div class="form-group span-2">
+              <label for="pgAddress">Complete Address *</label>
+              <input type="text" id="pgAddress" placeholder="Street, building name, landmark" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pgPin">PIN Code *</label>
+              <input type="text" id="pgPin" placeholder="6-digit PIN" maxlength="6" required />
+            </div>
+          </div>
+
+          <h4>3. Accommodation & Pricing</h4>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="monthlyRent">Monthly Rent (₹) *</label>
+              <input type="number" id="monthlyRent" placeholder="e.g., 8000" min="500" required />
+            </div>
+
+            <div class="form-group">
+              <label for="securityDeposit">Security Deposit (₹) *</label>
+              <input type="number" id="securityDeposit" placeholder="e.g., 15000" min="0" required />
+            </div>
+
+            <div class="form-group">
+              <label for="sharingType">Sharing Types *</label>
+              <input type="text" id="sharingType" placeholder="e.g., Single, Double, Triple" maxlength="100" required />
+            </div>
+
+            <div class="form-group">
+              <label for="availableRooms">Available Rooms *</label>
+              <input type="number" id="availableRooms" placeholder="e.g., 5" min="1" required />
+            </div>
+
+            <div class="form-group span-2">
+              <label for="foodAvailability">Food Availability *</label>
+              <select id="foodAvailability" required>
+                <option value="">Select Food Option</option>
+                <option value="Available">Available</option>
+                <option value="Included (3 Meals)">Included (3 Meals)</option>
+                <option value="Included (Breakfast & Dinner)">Included (Breakfast &amp; Dinner)</option>
+                <option value="Optional / Paid">Optional / Paid</option>
+                <option value="Not Available">Not Available</option>
+              </select>
+            </div>
+          </div>
+
+          <h4>4. Amenities & Facilities</h4>
+
+          <div class="amenities-grid">
+            <label><input type="checkbox" name="amenity" value="Wi-Fi" /> High-Speed Wi-Fi</label>
+            <label><input type="checkbox" name="amenity" value="Washing machine" /> Washing machine</label>
+            <label><input type="checkbox" name="amenity" value="Parking" /> Parking</label>
+            <label><input type="checkbox" name="amenity" value="Drinking water" /> RO Drinking water</label>
+            <label><input type="checkbox" name="amenity" value="CCTV" /> 24/7 CCTV</label>
+            <label><input type="checkbox" name="amenity" value="Power backup" /> Power backup</label>
+            <label><input type="checkbox" name="amenity" value="Attached bathroom" /> Attached bathroom</label>
+          </div>
+
+          <div class="form-group mt-12">
+            <label for="otherFacilities">Other Facilities (Optional)</label>
+            <input type="text" id="otherFacilities" placeholder="e.g., Geyser, Lift, Study Table, Housekeeping" />
+          </div>
+
+          <h4 id="photoSectionTitle">5. Property Photographs *</h4>
+
+          <!-- Shown only while editing -->
+          <div id="currentPhotosBox" class="form-group hidden">
+            <label>Current Photographs</label>
+            <div id="currentPhotosRow" class="preview-row"></div>
+            <p class="upload-hint">Leave the upload box empty to keep these photos. If you upload new photos, <strong>all current photos will be replaced</strong>.</p>
+          </div>
+
+          <div class="form-group">
+            <div class="upload-dropzone">
+              <input type="file" id="pgPhotos" accept="image/*" multiple />
+              <p class="upload-hint">Upload up to 5 clear photos (JPG, PNG, or WEBP · max 5 MB each)</p>
+            </div>
+            <div id="photoPreviewRow" class="preview-row"></div>
+          </div>
+
+          <p class="error-msg" id="pgFormError"></p>
+          <div class="form-submit-row">
+            <button type="submit" class="btn btn-primary" id="pgSubmitBtn">Publish PG Listing</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Owner Listings -->
+      <div class="section-subhead">
+        <h3>Your Listed Properties</h3>
+      </div>
+
+      <div id="ownerEmptyState" class="empty-box">
+        <div class="empty-icon">⌂</div>
+        <h3>You haven't added any PG listings</h3>
+        <p>Use the Add Your PG button to publish your first accommodation.</p>
+      </div>
+
+      <div id="ownerGrid" class="cards-grid hidden"></div>
+
+      <!-- Student Enquiries -->
+      <div class="enquiries-section">
+        <div class="page-header">
+          <div>
+            <span class="section-eyebrow">INBOX & MESSAGES</span>
+            <h2>Student Enquiries</h2>
+            <p>Messages from students interested in your PGs.</p>
+          </div>
+          <button type="button" class="btn btn-outline" id="refreshEnquiriesBtn">↻ Refresh</button>
+        </div>
+
+        <div id="enquiryEmptyState" class="empty-box">
+          <div class="empty-icon">✉</div>
+          <h3>No enquiries received yet</h3>
+          <p>Student messages will appear here.</p>
+        </div>
+
+        <div id="ownerEnquiriesGrid" class="cards-grid enquiries-grid hidden"></div>
+      </div>
+    </section>
+
+    <!-- PG Details Page -->
+    <section id="detailPage" class="container page-content hidden">
+      <div class="detail-page-header">
+        <button type="button" class="btn btn-outline" id="backToListingsBtn">
+          ← Back to Listings
+        </button>
+      </div>
+      <div id="detailPageContent"></div>
+    </section>
+  </div>
+
+  <!-- Login and Registration Autofill Behaviour -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const authForm = document.getElementById("authForm");
+
+      if (!authForm) return;
+
+      const authInputs = authForm.querySelectorAll(
+        'input[type="text"], input[type="email"], input[type="password"]'
+      );
+
+      const passwordInput = document.getElementById("userPassword");
+      const loginTab = document.getElementById("loginTab");
+      const registerTab = document.getElementById("registerTab");
+
+      // Keep authentication fields empty when the page opens.
+      authInputs.forEach(function (input) {
+        input.value = "";
+        input.setAttribute("readonly", "readonly");
+
+        function enableInput() {
+          input.removeAttribute("readonly");
+        }
+
+        input.addEventListener("pointerdown", enableInput, { once: true });
+        input.addEventListener("keydown", enableInput, { once: true });
+        input.addEventListener("touchstart", enableInput, { once: true });
+      });
+
+      // Change password autofill behaviour based on the selected tab.
+      if (loginTab) {
+        loginTab.addEventListener("click", function () {
+          passwordInput.setAttribute("autocomplete", "current-password");
+        });
+      }
+
+      if (registerTab) {
+        registerTab.addEventListener("click", function () {
+          passwordInput.setAttribute("autocomplete", "new-password");
+        });
+      }
+
+      // Clear values restored by browser page cache.
+      window.addEventListener("pageshow", function () {
+        authInputs.forEach(function (input) {
+          input.value = "";
+          input.setAttribute("readonly", "readonly");
+        });
+      });
+    });
+  </script>
+
+  <script src="pg.js"></script>
+</body>
+</html>
