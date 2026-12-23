@@ -1,4 +1,3 @@
-
 require('dotenv').config();
 const path = require('path');
 const express = require('express');
@@ -44,8 +43,12 @@ app.get('/test-db', async (req, res) => {
     }
 });
 
+// Serve the frontend
+const frontendPath = path.join(__dirname, '../frontend');
+app.use(express.static(frontendPath));
+
 app.get('/', (req, res) => {
-    res.send('PGConnect Backend is running!');
+    res.sendFile(path.join(frontendPath, 'pg.html'));
 });
 
 const PORT = process.env.PORT || 3500;
