@@ -1,5 +1,8 @@
-const API_BASE_URL = 'http://localhost:3000/api';
-const IMAGE_BASE_URL = 'http://localhost:3000';
+// Live Server or a double-clicked file talks to localhost; otherwise use the same site
+const isSeparateFrontend = location.protocol === 'file:' || location.port === '5500';
+const BACKEND_URL = isSeparateFrontend ? 'http://localhost:3000' : '';
+const API_BASE_URL = `${BACKEND_URL}/api`;
+const IMAGE_BASE_URL = BACKEND_URL;
 
 const state = {
   user: null,
