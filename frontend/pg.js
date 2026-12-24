@@ -41,7 +41,6 @@ const searchLocation = document.getElementById('searchLocation');
 const filterType = document.getElementById('filterType');
 const filterSharing = document.getElementById('filterSharing');
 const filterRent = document.getElementById('filterRent');
-const filterMinRent = document.getElementById('filterMinRent');
 const clearFiltersBtn = document.getElementById('clearFiltersBtn');
 const studentEmptyState = document.getElementById('studentEmptyState');
 const studentGrid = document.getElementById('studentGrid');
@@ -1610,7 +1609,19 @@ function renderStudentListings() {
   const type = filterType.value;
   const sharing = filterSharing.value;
 
-  const maxRent = Number(filterRent.value);
+const parts = filterRent.value.replace(/[₹,\s]/g, '').split('-');
+let minRent = 0;
+let maxRent = Infinity;
+
+if (parts.length === 1) {
+  // only one number typed: treat it as the maximum
+  maxRent = Number(parts[0]) || Infinity;
+} else {
+  minRent = Number(parts[0]) || 0;
+  maxRent = Number(parts[1]) || Infinity;
+  // ignore the max while it is still being typed
+  if (maxRent < minRent) maxRent = Infinity;
+}
 
   const filtered = state.listings.filter((pg) => {
     const matchLoc =
@@ -1621,7 +1632,7 @@ function renderStudentListings() {
 
     const matchType = !type || pg.pgType === type;
     const matchSharing = !sharing || offersSharing(pg.sharingType, sharing);
-    const matchRent = !maxRent || pg.monthlyRent <= maxRent;
+    const matchRent = pg.monthlyRent >= minRent && pg.monthlyRent <= maxRent;
 
     return matchLoc && matchType && matchSharing && matchRent;
   });
